@@ -15,6 +15,17 @@ Content lives in a Firestore collection called `content`, one doc per dataset:
 
 There is one shared list of link cards for every route.
 
+## How the link cards are laid out
+
+- **The first card is the featured card.** It is shown larger, with a gold
+  frame and a button. Move a card to the top of the list to feature it.
+- **The rest are grouped automatically by destination.** Cards that go to
+  `investingwithrain.com` appear under "RainIsHere 課程及內容"; every other
+  domain appears under "合作夥伴獨家優惠". The order inside each group follows
+  the list.
+- **Tag (optional).** A short gold tag on a card, for example a sale deadline.
+  Leave it empty for no tag, and clear it when the sale ends.
+
 ## How tracking works
 
 Cards store the **real destination URL** — no more generating a `/#/ga4`

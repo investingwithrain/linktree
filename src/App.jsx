@@ -1,10 +1,9 @@
 import { useEffect } from "react";
 import "./App.css";
-import "@fontsource/roboto"; // Defaults to weight 400.
 import Link from "./Link.jsx";
+import ExtLink from "./ExtLink.jsx";
 import Blogs from "./blogs.jsx";
 import logo from "/rainishere_s.png";
-import "./fonts.css";
 import dataLinks from "./DataLinks.json";
 import social from "./Social.json";
 import ReactGA from "react-ga4"; // Import ReactGA
@@ -36,36 +35,86 @@ const App = ({ source }) => {
     });
   }, [resolvedSource]);
 
+  // The dark course theme belongs to this page only; the blog, calculator and
+  // admin routes keep their own look.
+  useEffect(() => {
+    document.documentElement.classList.add("lt-theme");
+    return () => document.documentElement.classList.remove("lt-theme");
+  }, []);
+
   return (
-    <>
-      <div className="logo-title">
-        <a
+    <main className="lt">
+      <header className="lt-header">
+        <ExtLink
+          className="lt-avatar"
           href="https://www.youtube.com/channel/UC7v5yfvZhs-d5opF575AEhA"
-          target="_blank"
+          aria-label="RainIsHere YouTube 頻道"
         >
-          <img src={logo} className="logo" alt="Rainishere logo" />
-        </a>
-        <div className="title">Rainishere</div>
-      </div>
-      <div className="social-media">
-        {socialLinks.map((item, index) => (
-          <button
-            className="social-media-button"
-            key={index}
-            onClick={() => window.open(item.link, "_blank")}
-          >
-            <img src={item.img} alt={item.name} />
-          </button>
-        ))}
-      </div>
+          <img src={logo} alt="" />
+        </ExtLink>
+        <h1 className="lt-name">
+          RainIsHere
+          <svg className="lt-verified" viewBox="0 0 24 24" role="img" aria-label="官方連結頁">
+            <path
+              fill="currentColor"
+              d="M12 2l2.4 1.8 3-.2 1 2.8 2.5 1.6-.8 2.9.8 2.9-2.5 1.6-1 2.8-3-.2L12 20l-2.4-1.8-3 .2-1-2.8-2.5-1.6.8-2.9-.8-2.9 2.5-1.6 1-2.8 3 .2z"
+            />
+            <path
+              d="M8.5 11.2l2.4 2.4 4.6-4.8"
+              fill="none"
+              stroke="#0b101e"
+              strokeWidth="2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </h1>
+        <p className="lt-bio">前 Banker｜財務自由人</p>
+        <nav className="lt-social" aria-label="社交平台">
+          {socialLinks.map((item, index) => (
+            <ExtLink
+              className="lt-social-link"
+              key={index}
+              href={item.link}
+              aria-label={item.name}
+              title={item.name}
+            >
+              <img src={item.img} alt="" />
+            </ExtLink>
+          ))}
+        </nav>
+      </header>
+
       <Blogs />
       <Link data={data} page={resolvedSource} />
-      <p className="read-the-docs">
-        以上的{data.length}
-        個連結是RainIsHere的真實社交平台及獨家優惠連結，其他沒有登記的平台及連結全部屬於虛假帳戶或假平台，請大家小心騙徒喔！!
-      </p>
-      <p className="version-txt">v.{packageJson.version}</p>
-    </>
+
+      <footer className="lt-footer">
+        <p className="lt-notice">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M12 3l7 3v5.5c0 4.3-2.9 8.2-7 9.5-4.1-1.3-7-5.2-7-9.5V6l7-3z"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinejoin="round"
+            />
+            <path
+              d="M9 12l2.2 2.2L15.2 10"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+          <span>
+            以上的{data.length}
+            個連結是RainIsHere的真實社交平台及獨家優惠連結，其他沒有登記的平台及連結全部屬於虛假帳戶或假平台，請大家小心騙徒喔！
+          </span>
+        </p>
+        <p className="lt-version">v.{version}</p>
+      </footer>
+    </main>
   );
 };
 

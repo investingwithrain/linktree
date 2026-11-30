@@ -21,7 +21,7 @@ import {
   OpenInNew,
 } from "@mui/icons-material";
 
-const EMPTY_ITEM = { name: "", description: "", img: "", link: "" };
+const EMPTY_ITEM = { name: "", description: "", img: "", link: "", badge: "" };
 
 const FIELDS = [
   { key: "name", label: "Name", required: true },
@@ -33,6 +33,12 @@ const FIELDS = [
     required: true,
     helper:
       "Paste the real destination URL. On investingwithrain.com links, utm_source/medium/campaign are added automatically when a visitor clicks.",
+  },
+  {
+    key: "badge",
+    label: "Tag (optional, link cards only)",
+    helper:
+      "Short gold tag shown on the card, e.g. a sale deadline. Leave empty for no tag. The first link card is shown as the featured card.",
   },
 ];
 
