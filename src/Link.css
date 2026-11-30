@@ -71,6 +71,10 @@
 }
 
 .lt-featured-name {
+  /* Break at spaces rather than in the middle of a Chinese phrase; a name
+     with no spaces still wraps when it runs out of room. */
+  word-break: keep-all;
+  overflow-wrap: anywhere;
   text-wrap: balance;
   font-size: 20px;
   font-weight: 800;
