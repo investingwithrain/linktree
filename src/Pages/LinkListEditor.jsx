@@ -7,6 +7,7 @@ import {
   Box,
   Button,
   IconButton,
+  MenuItem,
   Stack,
   TextField,
   Tooltip,
@@ -21,7 +22,7 @@ import {
   OpenInNew,
 } from "@mui/icons-material";
 
-const EMPTY_ITEM = { name: "", description: "", img: "", link: "" };
+const EMPTY_ITEM = { name: "", description: "", img: "", link: "", badge: "", imgStyle: "" };
 
 const FIELDS = [
   { key: "name", label: "Name", required: true },
@@ -33,6 +34,23 @@ const FIELDS = [
     required: true,
     helper:
       "Paste the real destination URL. On investingwithrain.com links, utm_source/medium/campaign are added automatically when a visitor clicks.",
+  },
+  {
+    key: "badge",
+    label: "Tag (optional, link cards only)",
+    helper:
+      "Short gold tag shown on the card, e.g. a sale deadline. Leave empty for no tag. The first link card is shown as the featured card.",
+  },
+  {
+    key: "imgStyle",
+    label: "Image shape (link cards only)",
+    options: [
+      { value: "", label: "Auto (host photo on our own cards, tile for a logo or icon)" },
+      { value: "circle", label: "Host photo (same picture as the top of the page)" },
+      { value: "tile", label: "This card's image on a white tile" },
+    ],
+    helper:
+      "Host photo cards all show the one photo from the top of the page; the Image URL is not used on them.",
   },
 ];
 
@@ -109,7 +127,16 @@ function LinkListEditor({ items, onChange }) {
                   helperText={field.helper}
                   value={item[field.key] ?? ""}
                   onChange={(e) => update(index, field.key, e.target.value)}
-                />
+                  select={Boolean(field.options)}
+                  SelectProps={field.options ? { displayEmpty: true } : undefined}
+                  InputLabelProps={field.options ? { shrink: true } : undefined}
+                >
+                  {field.options?.map((option) => (
+                    <MenuItem key={option.value} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </TextField>
               ))}
 
               <Stack direction="row" spacing={1}>
