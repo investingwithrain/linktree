@@ -1,5 +1,6 @@
 import "./Link.css";
 import ExtLink from "./ExtLink.jsx";
+import Thumb from "./Thumb.jsx";
 import ReactGA from "react-ga4";
 import { appendUtm } from "./tracking";
 
@@ -55,9 +56,7 @@ function Link({ data, page }) {
           href={url}
           onClick={() => trackClick(url)}
         >
-          <span className="lt-thumb">
-            <img src={item.img} alt="" loading="lazy" />
-          </span>
+          <Thumb item={item} ownSite={isOwnSite(item.link)} />
           <span className="lt-row-text">
             <span className="lt-row-name">
               {item.name}
@@ -87,9 +86,12 @@ function Link({ data, page }) {
           <span className="lt-featured-badge">{featured.badge}</span>
         ) : null}
         <span className="lt-featured-head">
-          <span className="lt-thumb lt-thumb-lg">
-            <img src={featured.img} alt="" />
-          </span>
+          <Thumb
+            item={featured}
+            ownSite={isOwnSite(featured.link)}
+            large
+            lazy={false}
+          />
           <span className="lt-featured-text">
             <span className="lt-featured-name">{featured.name}</span>
             {featured.description ? (

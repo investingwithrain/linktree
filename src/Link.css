@@ -31,6 +31,19 @@
   border-radius: 14px;
 }
 
+/* Host photo: a plain circle with nothing around it, so no white ring shows
+   behind a photo that is already cut round. */
+.lt-thumb-face,
+.lt-thumb-face.lt-thumb-lg {
+  border-radius: 50%;
+  background: transparent;
+}
+
+.lt-thumb-face img {
+  padding: 0;
+  object-fit: cover;
+}
+
 /* Featured card: the first card in the admin list */
 
 .lt .lt-featured {

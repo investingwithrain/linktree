@@ -7,6 +7,7 @@ import {
   Box,
   Button,
   IconButton,
+  MenuItem,
   Stack,
   TextField,
   Tooltip,
@@ -21,7 +22,7 @@ import {
   OpenInNew,
 } from "@mui/icons-material";
 
-const EMPTY_ITEM = { name: "", description: "", img: "", link: "", badge: "" };
+const EMPTY_ITEM = { name: "", description: "", img: "", link: "", badge: "", imgStyle: "" };
 
 const FIELDS = [
   { key: "name", label: "Name", required: true },
@@ -39,6 +40,15 @@ const FIELDS = [
     label: "Tag (optional, link cards only)",
     helper:
       "Short gold tag shown on the card, e.g. a sale deadline. Leave empty for no tag. The first link card is shown as the featured card.",
+  },
+  {
+    key: "imgStyle",
+    label: "Image shape (link cards only)",
+    options: [
+      { value: "", label: "Auto (circle for a host photo, tile for a logo or icon)" },
+      { value: "circle", label: "Circle photo" },
+      { value: "tile", label: "Logo on a white tile" },
+    ],
   },
 ];
 
@@ -115,7 +125,16 @@ function LinkListEditor({ items, onChange }) {
                   helperText={field.helper}
                   value={item[field.key] ?? ""}
                   onChange={(e) => update(index, field.key, e.target.value)}
-                />
+                  select={Boolean(field.options)}
+                  SelectProps={field.options ? { displayEmpty: true } : undefined}
+                  InputLabelProps={field.options ? { shrink: true } : undefined}
+                >
+                  {field.options?.map((option) => (
+                    <MenuItem key={option.value} value={option.value}>
+                      {option.label}
+                    </MenuItem>
+                  ))}
+                </TextField>
               ))}
 
               <Stack direction="row" spacing={1}>
