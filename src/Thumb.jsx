@@ -1,14 +1,17 @@
 import { useEffect, useState } from "react";
+import hostPhoto from "/rainishere_s.png";
 
 // How a card's image is framed:
-//   circle — a photo of the host: a plain circle, nothing around it
-//   tile   — a logo or icon: sits on a small white tile so it stays legible
+//   circle — the host photo: a plain circle, nothing around it. Every such
+//            card shows the same picture as the top of the page, whatever
+//            image the card has, so the host never appears in two crops.
+//   tile   — a logo or icon: the card's own image on a small white tile so
+//            it stays legible
 //
 // A card can set this itself in the admin page ("Image shape"). When it is
-// left on Auto, partner cards get a tile, and cards for our own site get a
-// circle unless the picture turns out to be an icon with a transparent
-// background (for example the graduation cap), which is clipped badly by a
-// circle and gets a tile instead.
+// left on Auto, partner cards get a tile, and cards for our own site get the
+// host photo unless their picture turns out to be an icon with a transparent
+// background (for example the graduation cap), which gets a tile instead.
 
 const kindCache = new Map();
 
@@ -34,28 +37,31 @@ async function detectKind(url) {
   return clear / (size * size) > ICON_TRANSPARENT_SHARE ? "icon" : "photo";
 }
 
+// "pending" until the card's image has been checked, so a card never shows
+// the host photo for a moment and then swaps to its icon.
 function useImageKind(url, enabled) {
-  const [kind, setKind] = useState(() => kindCache.get(url) || "photo");
+  const [, refresh] = useState(0);
 
   useEffect(() => {
     if (!enabled || !url || kindCache.has(url)) return undefined;
     let cancelled = false;
     detectKind(url)
+      .catch(() => {
+        // The host does not allow the check, or the image is missing: treat
+        // it as a photo.
+        return "photo";
+      })
       .then((result) => {
         kindCache.set(url, result);
-        if (!cancelled) setKind(result);
-      })
-      .catch(() => {
-        // The host does not allow the check, or the image is missing: keep
-        // the circle, which is right for a photo.
-        kindCache.set(url, "photo");
+        if (!cancelled) refresh((n) => n + 1);
       });
     return () => {
       cancelled = true;
     };
   }, [url, enabled]);
 
-  return kind;
+  if (!enabled || !url) return "photo";
+  return kindCache.get(url) || "pending";
 }
 
 function Thumb({ item, ownSite, large = false, lazy = true }) {
@@ -64,7 +70,7 @@ function Thumb({ item, ownSite, large = false, lazy = true }) {
 
   let shape = choice;
   if (choice === "auto") {
-    shape = ownSite && kind === "photo" ? "circle" : "tile";
+    shape = ownSite && kind !== "icon" ? "circle" : "tile";
   }
 
   const className =
@@ -74,7 +80,13 @@ function Thumb({ item, ownSite, large = false, lazy = true }) {
 
   return (
     <span className={className}>
-      <img src={item.img} alt="" loading={lazy ? "lazy" : undefined} />
+      {kind === "pending" ? null : (
+        <img
+          src={shape === "circle" ? hostPhoto : item.img}
+          alt=""
+          loading={lazy ? "lazy" : undefined}
+        />
+      )}
     </span>
   );
 }

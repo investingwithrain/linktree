@@ -45,10 +45,12 @@ const FIELDS = [
     key: "imgStyle",
     label: "Image shape (link cards only)",
     options: [
-      { value: "", label: "Auto (circle for a host photo, tile for a logo or icon)" },
-      { value: "circle", label: "Circle photo" },
-      { value: "tile", label: "Logo on a white tile" },
+      { value: "", label: "Auto (host photo on our own cards, tile for a logo or icon)" },
+      { value: "circle", label: "Host photo (same picture as the top of the page)" },
+      { value: "tile", label: "This card's image on a white tile" },
     ],
+    helper:
+      "Host photo cards all show the one photo from the top of the page; the Image URL is not used on them.",
   },
 ];
 
