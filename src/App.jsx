@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import "./App.css";
 import Link from "./Link.jsx";
 import ExtLink from "./ExtLink.jsx";
+import SocialIcon from "./SocialIcon.jsx";
 import Blogs from "./blogs.jsx";
 import logo from "/rainishere_s.png";
 import dataLinks from "./DataLinks.json";
@@ -79,7 +80,7 @@ const App = ({ source }) => {
               aria-label={item.name}
               title={item.name}
             >
-              <img src={item.img} alt="" />
+              <SocialIcon item={item} />
             </ExtLink>
           ))}
         </nav>

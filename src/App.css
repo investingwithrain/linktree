@@ -126,17 +126,30 @@ html.lt-theme body {
 .lt .lt-social-link {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 50%;
-  background: #ffffff;
-  transition: transform 160ms ease;
+  background: var(--lt-panel);
+  color: #ffffff;
+  transition: transform 160ms ease, border-color 160ms ease, color 160ms ease;
 }
 
-.lt-social-link img {
+.lt-social-glyph {
   display: block;
-  width: 22px;
-  height: 22px;
+  width: 20px;
+  height: 20px;
+}
+
+/* Platforms without a built-in icon show the image from the admin page on a
+   white disc, so dark or transparent logos stay visible. */
+.lt-social-img {
+  display: block;
+  width: 30px;
+  height: 30px;
+  padding: 5px;
+  border-radius: 50%;
+  background: #ffffff;
   object-fit: contain;
 }
 
@@ -181,6 +194,8 @@ html.lt-theme body {
 
 @media (hover: hover) {
   .lt .lt-social-link:hover {
+    border-color: rgba(199, 157, 83, 0.6);
+    color: #f4de89;
     transform: translateY(-2px);
   }
 }
