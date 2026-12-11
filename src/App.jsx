@@ -4,6 +4,7 @@ import Link from "./Link.jsx";
 import ExtLink from "./ExtLink.jsx";
 import SocialIcon from "./SocialIcon.jsx";
 import Blogs from "./blogs.jsx";
+import XmasCard from "./XmasCard.jsx";
 import logo from "/rainishere_s.png";
 import dataLinks from "./DataLinks.json";
 import social from "./Social.json";
@@ -86,6 +87,7 @@ const App = ({ source }) => {
         </nav>
       </header>
 
+      <XmasCard page={resolvedSource} />
       <Blogs />
       <Link data={data} page={resolvedSource} />
 
