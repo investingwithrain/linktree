@@ -3,6 +3,7 @@ import { useLocation } from "react-router-dom";
 import { doc, getDoc, updateDoc, increment, Timestamp } from "firebase/firestore";
 
 import { db } from "./main.jsx";
+import { withWww } from "./tracking";
 
 // Anything that goes wrong (bad code, deleted doc, Firestore down) must still
 // land the visitor somewhere useful, never on a black screen.
@@ -66,7 +67,7 @@ function GA4() {
         });
 
         // Append the UTM parameters to the redirect URL
-        const redirectUrl = new URL(data.redirectUrl);
+        const redirectUrl = new URL(withWww(data.redirectUrl));
         // check if the redirect URL already has a query string
         if (redirectUrl.search) {
           // if it does, append the UTM parameters to the existing query string
