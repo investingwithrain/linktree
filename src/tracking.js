@@ -35,9 +35,27 @@ const UTM_CAMPAIGN = "organic";
 // deliberately absent: /#/ga4 short-links pass through untouched.
 const UTM_HOSTS = ["www.investingwithrain.com", "investingwithrain.com"];
 
+// investingwithrain.com without www redirects to shop.investingwithrain.com,
+// which does not serve the storefront pages, so a bare link with a path
+// (investingwithrain.com/xmas-vip) ends on an error. Every link to our site
+// is sent to www instead, whatever was typed in the admin page or saved in
+// an older short link.
+export function withWww(link) {
+  let url;
+  try {
+    url = new URL(link);
+  } catch {
+    return link;
+  }
+  if (url.hostname !== "investingwithrain.com") return link;
+  url.hostname = "www.investingwithrain.com";
+  return url.toString();
+}
+
 // `source` here is already resolved (see resolveSource above) — this only
 // decides whether and how to stamp it onto an outbound link.
-export function appendUtm(link, source) {
+export function appendUtm(rawLink, source) {
+  const link = withWww(rawLink);
   let url;
   try {
     url = new URL(link);
