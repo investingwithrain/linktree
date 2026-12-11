@@ -7,7 +7,7 @@ import { XMAS_TIMES, nextChange, previewPhase, xmasPhase } from "./xmasPhase";
 
 // Tracked links from the Christmas plan. They already carry utm_ params, so
 // tracking.js leaves them as they are.
-const TRACKING = "utm_source=linktree&utm_content=links-page";
+const TRACKING = "utm_source=links&utm_content=card";
 const VIP_URL = `https://www.investingwithrain.com/xmas-vip?${TRACKING}`;
 const SALE_URL = `https://www.investingwithrain.com/all-access?${TRACKING}`;
 
