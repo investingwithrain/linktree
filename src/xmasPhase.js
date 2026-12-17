@@ -12,8 +12,8 @@
 
 export const XMAS_TIMES = {
   vipDayStart: Date.UTC(2026, 11, 16, 16, 0), // Thu 17 Dec 00:00 HKT
-  vipClose: Date.UTC(2026, 11, 17, 12, 30), // Thu 17 Dec 20:30 HKT
-  publicOpen: Date.UTC(2026, 11, 18, 1, 30), // Fri 18 Dec 09:30 HKT
+  vipClose: Date.UTC(2026, 11, 17, 11, 39), // Thu 17 Dec 19:39 HKT (sale opened early)
+  publicOpen: Date.UTC(2026, 11, 17, 11, 39), // Thu 17 Dec 19:39 HKT (was Fri 09:30: email went out early)
   shortDeadline: Date.UTC(2026, 11, 20, 16, 0), // Mon 21 Dec 00:00 HKT
   lastDay: Date.UTC(2026, 11, 25, 16, 0), // Sat 26 Dec 00:00 HKT
   saleEnd: Date.UTC(2026, 11, 26, 16, 0), // Sun 27 Dec 00:00 HKT
