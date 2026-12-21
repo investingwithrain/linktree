@@ -41,9 +41,11 @@ function content(phase, now) {
     return {
       url: SALE_URL,
       badge:
-        now >= XMAS_TIMES.shortDeadline
-          ? "優惠至星期六 23:59"
-          : "優惠至 12 月 26 日（星期六）23:59",
+        now >= XMAS_TIMES.eveOfLastDay
+          ? "優惠至明晚 23:59"
+          : now >= XMAS_TIMES.shortDeadline
+            ? "優惠至星期六 23:59"
+            : "優惠至 12 月 26 日（星期六）23:59",
       eyebrow: "聖誕優惠開始了～",
       title: "全套三個課程 HK$4,880",
       note: "原價 HK$11,360",
@@ -55,7 +57,7 @@ function content(phase, now) {
     return {
       url: SALE_URL,
       badge: "優惠至今晚 23:59 ⏰",
-      eyebrow: "聖誕優惠最後一日",
+      eyebrow: "聖誕優惠最後一天",
       title: "全套三個課程 HK$4,880",
       note: "原價 HK$11,360",
       points: ["兩個投資課程＋《財務自由實戰藍圖》"],
